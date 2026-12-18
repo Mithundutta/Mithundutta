@@ -1,0 +1,194 @@
+---
+layout: null
+---
+{%- assign p = site.data.profile -%}
+{%- assign m = site.data.metclub -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ p.name }} | Anticipatory action and early warning</title>
+<meta name="description" content="{{ p.name }} works on anticipatory action, impact-based early warning and remote sensing in Bangladesh. Education, grants, experience, publications, maps and the MET Club.">
+<link rel="canonical" href="{{ site.url }}/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{ p.name }}">
+<meta property="og:description" content="{{ p.tagline }}">
+<meta property="og:url" content="{{ site.url }}/">
+<meta property="og:image" content="{{ site.url }}/assets/photos/gee-talk-uiu.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-4M12 16V6M17 16v-7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.500-5-2-8-1.500V19c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V4.500c-3-.5-6 0-8 1.500Zm0 0v14.500"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.200"/><path d="M3 19c.5-3.500 3-5 6-5s5.500 1.500 6 5M15.500 5.200a3.200 3.200 0 0 1 0 5.600M18 14.500c1.800.8 2.800 2.300 3 4.500"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21c4.500-5 6.500-8 6.500-11a6.500 6.500 0 0 0-13 0c0 3 2 6 6.500 11Z"/><circle cx="12" cy="10" r="2.300"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6ZM14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15ZM10 21h4"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11ZM9 14.500a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-sat" viewBox="0 0 24 24"><path d="m9 9 6 6M10.500 7.500l3-3 6 6-3 3a4.200 4.200 0 0 1-6-6ZM7.500 10.500l-3 3M4 17a3 3 0 0 0 3 3M4 13.500A6.500 6.500 0 0 0 10.500 20"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20C6 15.500 3.500 12.500 3.500 9.200A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 8.500 1.700C20.500 12.500 18 15.500 12 20Z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7Z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</defs></svg>
+
+<a class="skip" href="#about">Skip to content</a>
+<header class="top">
+  <div class="bar" id="progress"></div>
+  <div class="wrap">
+    <a class="brand" href="#about">{{ p.name }}<small>{{ p.tagline }}</small></a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Sections</button>
+    <nav id="nav" aria-label="Sections">
+      <a href="#about">About me</a><a href="#education">Education</a><a href="#grants">Grants and funding</a><a href="#experience">Experience</a><a href="#projects">Research projects</a><a href="#publications">Publications</a><a href="#interests">Research interests</a><a href="#maps">Maps</a><a href="#skills">Skills and training</a><a href="#met-club">MET Club</a><a href="#photos">Photo gallery</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="about">
+  <div class="wrap">
+    <div class="hero">
+      <img class="round" src="{{ p.photo }}" alt="{{ p.name }} speaking at a workshop in Dhaka" width="702" height="878">
+      <div>
+        <h1>{{ p.headline }}</h1>
+        {% for a in p.about %}<p>{{ a }}</p>{% endfor %}
+        <p class="go"><a class="btn dark" href="{{ p.cv }}">Download CV</a>{% for l in p.links %}<a href="{{ l.url }}">{{ l.name }}</a>{% endfor %}</p>
+      </div>
+    </div>
+    <dl class="tiles">{% for n in p.numbers %}<div><dt>{{ n.label }}</dt><dd>{{ n.value }}</dd></div>{% endfor %}</dl>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="two">{% for e in site.data.education %}
+      <article class="rise edu"><p class="soft">{{ e.years }}</p><h3>{{ e.degree }}</h3><p>{{ e.place }}</p><p class="soft">Thesis: <em>{{ e.thesis }}</em></p></article>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="grants" class="night">
+  <div class="wrap">
+    <h2>Grants and funding</h2>
+    <h3 class="sub">Programmes and portfolios I lead or manage</h3>
+    <ul class="money">{% for g in site.data.grants.managed %}
+      <li class="rise"><strong>{{ g.amount }}</strong><b>{{ g.title }}</b><span>{{ g.funder }}</span><span class="role">{{ g.role }}</span><p>{{ g.note }}</p></li>{% endfor %}
+    </ul>
+    <h3 class="sub">Grants and awards I have won</h3>
+    <ol class="won">{% for g in site.data.grants.won %}
+      <li class="rise"><i>{{ g.year }}</i><b>{{ g.title }}</b>{% if g.amount != "" %}<strong>{{ g.amount }}</strong>{% endif %}<a href="{{ g.url }}">{{ g.funder }}</a><p>{{ g.note }}</p></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Professional experience</h2>{% for j in site.data.experience %}
+    <article class="job rise">
+      <header><h3><a href="{{ j.url }}">{{ j.place }}</a></h3></header>
+      <div class="in">
+        <p class="unit">{{ j.unit }}, {{ j.years }}</p>
+        <ol class="path">{% for r in j.roles %}<li{% if r.now %} class="now"{% endif %}><b>{{ r.title }}</b><span>{{ r.dates }}</span>{% if r.now %}<em>Current role</em>{% endif %}</li>{% endfor %}</ol>
+        <h4>Responsibilities</h4>
+        <div class="acc">{% for w in j.work %}
+          <details><summary><svg class="ic"><use href="#i-{{ w.icon }}"/></svg><span>{{ w.title }}</span></summary><ul>{% for x in w.points %}<li>{{ x }}</li>{% endfor %}</ul></details>{% endfor %}
+        </div>
+      </div>
+    </article>{% endfor %}
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Research projects</h2>
+    <div class="chips" data-for="projlist" role="group" aria-label="Filter projects"><button data-f="all" aria-pressed="true">All projects</button><button data-f="international" aria-pressed="false" class="c-blue">International research</button><button data-f="national" aria-pressed="false" class="c-gold">National consultancy</button></div>
+    <ul class="two proj" id="projlist">{% for x in site.data.projects %}
+      <li class="rise" data-type="{{ x.type }}"><span class="tag {{ x.role | slugify }}">{{ x.role }}</span><h3>{{ x.title }}</h3><p class="soft">Funded by {{ x.funder }}</p><p class="soft">{{ x.dates }}</p>{% if x.url %}<a class="btn mint" href="{{ x.url }}">See more</a>{% endif %}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <h2>Publications</h2>
+    <div class="chips" data-for="publist" role="group" aria-label="Filter publications"><button data-f="all" aria-pressed="true">All</button><button data-f="article" aria-pressed="false" class="c-green">Journal articles</button><button data-f="chapter" aria-pressed="false" class="c-blue">Book chapters</button><button data-f="conference" aria-pressed="false" class="c-gold">Conference papers</button><button data-f="review" aria-pressed="false" class="c-rose">Under review</button><button data-f="brief" aria-pressed="false" class="c-violet">Briefs</button></div>
+    <label for="find">Search publications</label>
+    <input id="find" type="search" placeholder="Title, author, journal or year">
+    <ul class="pubs" id="publist">{% for x in site.data.publications %}
+      <li class="rise" data-type="{{ x.type }}"><span class="yr {{ x.type }}">{{ x.year }}</span><div><h3>{{ x.title }}</h3><p>{{ x.authors }}</p><p class="soft">{{ x.where }}</p>{% if x.summary %}<details class="plain"><summary>Read summary</summary><p>{{ x.summary }}</p></details>{% endif %}{% if x.url %}<a class="btn mint" href="{{ x.url }}">Read it</a>{% endif %}</div></li>{% endfor %}
+    </ul>
+    <p id="none" class="soft" hidden>No publication matches. Clear the search box or choose All.</p>
+  </div>
+</section>
+
+<section id="interests" class="pale">
+  <div class="wrap">
+    <h2>Research interests</h2>
+    <p class="big">{{ site.data.interests.intro }}</p>
+    <ul class="themes">{% for t in site.data.interests.themes %}
+      <li class="rise"><svg class="ic"><use href="#i-{{ t.icon }}"/></svg><h3>{{ t.title }}</h3><p>{{ t.text }}</p></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section id="maps" class="bleed">
+  <div class="wrap"><h2>Maps from my remote sensing work</h2><p class="lead">Point at the strip to stop it, swipe or drag it, and select a map to enlarge it.</p></div>
+  <div class="strip" data-speed="34" data-label="maps"><ul>{% for x in site.data.maps %}<li><figure><button class="shot"><img src="assets/maps/{{ x.file }}" alt="Map: {{ x.caption | escape }}"></button><figcaption>{{ x.caption }}</figcaption></figure></li>{% endfor %}</ul></div>
+  <div class="wrap app rise">
+    <a href="https://mithundm23.users.earthengine.app/view/no2-concentration"><img src="assets/maps/app-no2.jpg" width="1200" height="800" alt="Earth Engine app showing nitrogen dioxide over Bangladesh, highest around Dhaka"></a>
+    <div><h3>Weekly nitrogen dioxide over Bangladesh</h3><p>A live Google Earth Engine app built at icddr,b from Sentinel-5P satellite data.</p><p class="go"><a class="btn dark" href="https://mithundm23.users.earthengine.app/view/no2-concentration">Open the live app</a><a href="https://github.com/Mithundutta?tab=repositories">My code on GitHub</a></p></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills and training</h2>
+    <div class="two skills">{% for s in site.data.skills.skills %}
+      <article class="rise s{{ forloop.index }}"><header><svg class="ic"><use href="#i-{{ s.icon }}"/></svg><h3>{{ s.name }}</h3></header><ul>{% for x in s.items %}<li>{{ x }}</li>{% endfor %}</ul></article>{% endfor %}
+    </div>
+    <ul class="two train">{% for t in site.data.skills.training %}<li class="rise"><b>{{ t.title }}</b><span class="soft">{{ t.by }}</span></li>{% endfor %}</ul>
+  </div>
+</section>
+
+<section id="met-club">
+  <div class="wrap">
+    <h2>My contribution to the MET Club</h2>
+    <div class="met">
+      <figure><img src="assets/photos/met-club-session.jpg" alt="Students in red MET Club caps sit in a classroom painted with clouds and weather instruments, seen from behind" width="1118" height="732"></figure>
+      <div><p class="big">{{ m.intro }}</p><p class="go">{% for b in m.buttons %}<a class="btn {% if forloop.first %}dark{% else %}mint{% endif %}" href="{{ b.url }}">{{ b.name }}</a>{% endfor %}</p></div>
+    </div>
+    <ul class="did">{% for c in m.contributions %}
+      <li class="rise"><svg class="ic"><use href="#i-{{ c.icon }}"/></svg><div><h3>{{ c.title }}</h3><p>{{ c.text }}</p>{% if c.link %}<a href="{{ c.link }}">{{ c.link_name }}</a>{% endif %}</div></li>{% endfor %}
+    </ul>
+    <h3 class="sub">Where the model has been published</h3>
+    <ul class="press">{% for x in m.published %}<li class="rise"><a href="{{ x.url }}"><b>{{ x.title }}</b><span>{{ x.by }}</span></a></li>{% endfor %}</ul>
+  </div>
+</section>
+
+<section id="photos" class="bleed pale">
+  <div class="wrap"><h2>Photo gallery</h2><p class="lead">Moments from the field, training and events.</p></div>
+  <div class="strip big-pics" data-speed="-38" data-label="photos"><ul>{% for x in site.data.photos %}<li><figure><button class="shot"><img src="assets/photos/{{ x.file }}" alt="{{ x.caption | escape }}"></button><figcaption>{{ x.caption }}</figcaption></figure></li>{% endfor %}</ul></div>
+</section>
+
+<section id="contact" class="night">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p><a class="mail" href="mailto:{{ p.email }}">{{ p.email }}</a></p>
+    <p class="go"><button class="btn mint" data-copy="{{ p.email }}">Copy email address</button>{% for l in p.links %}<a href="{{ l.url }}">{{ l.name }}</a>{% endfor %}<span>{{ p.location }}</span></p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© {{ site.time | date: "%Y" }} {{ p.name }}. Views are my own.</span><a href="#about">Back to top</a></div></footer>
+
+<dialog id="viewer" aria-label="Enlarged picture"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt=""><div><p></p><button id="prev" aria-label="Previous"><svg class="ic"><use href="#i-left"/></svg></button><button id="next" aria-label="Next"><svg class="ic"><use href="#i-right"/></svg></button><button id="close" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div></dialog>
+<script src="assets/main.js"></script>
+</body>
+</html>
